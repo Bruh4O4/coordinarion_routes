@@ -23,7 +23,7 @@ export const PasswordInput = ({
       <div className={stylesInput.wrapper}>
         <input
           type={isVisible ? 'text' : 'password'}
-          className={cn(stylesInput.control, styles.withIcon, classNameInput)}
+          className={cn(stylesInput.control, classNameInput, styles.withIcon)}
           {...props}
         />
         <button
@@ -35,6 +35,7 @@ export const PasswordInput = ({
           <img
             src={isVisible ? eyeOpenIcon : eyeClosedIcon}
             alt=""
+            className={styles.iconImg}
           />
         </button>
       </div>

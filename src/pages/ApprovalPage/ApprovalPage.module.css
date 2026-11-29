@@ -2,24 +2,54 @@
   display: flex;
   flex-direction: column;
   gap: 50px;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px;
 }
 
 .approvalPageHeader {
-  font-size: calc(var(--t-xs) + 2px);
-  font-weight: 500;
+  font-size: clamp(var(--t), 2.5vw, var(--t-md));
+  font-weight: 400;
+  line-height: 1.25;
 }
 
 .headerRight {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 24px;
+  flex-shrink: 0;
 }
 
 .card {
-  background-color: #F3F6FB;
-  border: 1px solid var(--text-dark);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 25px 40px;
+}
+
+.infoCard > div {
+  font-size: var(--t);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 12px;
+}
+
+.infoCard > div:last-child {
+  margin-bottom: 0;
+}
+
+.infoCard > div > span:first-child {
+  width: 220px;
+  min-width: fit-content;
+  color: var(--text-main);
+}
+
+.infoCard > div > span:last-child {
+  flex: 1;
+  min-width: 200px;
+  word-break: break-word;
 }
 
 .sectionTitle {
@@ -43,6 +73,7 @@
 
 .analyticsSection .card {
   flex: 1;
+  overflow-x: auto;
 }
 
 .importanceText {
@@ -51,15 +82,19 @@
 
 .importancePercent {
   font-size: var(--h-lg);
+  line-height: 1.05;
+  margin: 12px 0;
 }
 
 .recommendation {
   font-size: calc(var(--t-xs) + 4px);
+  line-height: 1.4;
 }
 
 .actions {
   display: flex;
   justify-content: space-between;
+  gap: 20px;
 }
 
 .goodActions {
@@ -67,11 +102,124 @@
   gap: 35px;
 }
 
-.approvalBtn {
+.actions .approvalBtn {
   padding: 15.5px 27px;
   font-size: var(--t);
 }
 
 .textarea {
+  width: 100%;
+}
+
+.textarea textarea {
+  width: 100%;
+  resize: none;
   font-family: Inter, sans-serif;
+  font-size: calc(var(--t-xs) + 4px);
+  color: var(--text-main);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.emptyText {
+  font-size: var(--t);
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1024px) {
+  .analyticsGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .goodActions {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .actions .approvalBtn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .container > header {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .headerRight {
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    gap: 28px;
+    padding: 20px 16px 32px;
+  }
+
+  .approvalPageHeader {
+    font-size: calc(var(--t-xs) + 4px);
+  }
+
+  .card {
+    padding: 18px 16px;
+    border-radius: var(--radius-sm);
+  }
+
+  .infoCard > div {
+    font-size: var(--t-xs);
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+
+  .infoCard > div > span:first-child {
+    width: auto;
+    font-weight: 500;
+  }
+
+  .infoCard > div > span:last-child {
+    min-width: 0;
+  }
+
+  .sectionTitle {
+    font-size: calc(var(--t-xs) + 2px);
+    margin-bottom: 8px;
+  }
+
+  .importanceText {
+    font-size: var(--t-xs);
+  }
+
+  .importancePercent {
+    font-size: var(--t-lg);
+    line-height: 1.1;
+    margin: 8px 0;
+  }
+
+  .recommendation,
+  .textarea textarea {
+    font-size: var(--t-xs);
+  }
+
+  .goodActions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .actions .approvalBtn {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: var(--t-xs);
+  }
 }

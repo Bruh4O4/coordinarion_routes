@@ -1,45 +1,109 @@
 .page {
-  height: 100vh;
+  min-height: 100dvh;
+  display: flex;
 }
 
 .container {
   display: flex;
-  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 5vw, 72px);
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: clamp(24px, 4vw, 64px);
 }
 
 .imageWrapper {
-  display: grid;
-  place-items: center;
-  width: 50%;
-  height: 100%;
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .image {
-  object-fit: cover;
+  width: 100%;
+  max-width: 605px;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .content {
+  flex: 0 1 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
-  gap: 40px;
-  width: 50%;
+  align-items: flex-start;
+  text-align: left;
+  gap: clamp(28px, 4vw, 44px);
 }
 
 .title {
-  font-weight: 400;
-  font-size: calc(var(--h-lg) + 32px);
-  line-height: 100%;
-  letter-spacing: 0%;
+  font-weight: 500;
+  font-size: clamp(var(--t-lg), 5.5vw, var(--h-lg));
+  line-height: 1.08;
+  max-width: 650px;
 }
 
 .description {
-  font-size: var(--t);
+  font-size: clamp(var(--t), 1.8vw, var(--t-md));
+  line-height: 1.45;
+  max-width: 560px;
 }
 
-.loginBtn {
-  padding: 10.5px 106px;
-  font-size: var(--h-md);
-  line-height: 77px;
+.content .loginBtn {
+  align-self: center;
+  padding: 20px clamp(64px, 8vw, 116px);
+  font-size: clamp(var(--t), 2.4vw, var(--t-md));
+  line-height: 1.2;
+}
+
+.desktopBreak {
+  display: inline;
+}
+
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px 20px;
+  }
+
+  .imageWrapper {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+
+  .image {
+    max-width: 260px;
+    max-height: 28dvh;
+  }
+
+  .desktopBreak {
+    display: none;
+  }
+
+  .content {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .title {
+    font-size: clamp(var(--h-sm), 8vw, var(--t-lg));
+  }
+
+  .description {
+    font-size: clamp(var(--t-xs), 4.5vw, var(--t));
+  }
+
+  .content .loginBtn {
+    padding: 16px 56px;
+    font-size: var(--t);
+  }
 }

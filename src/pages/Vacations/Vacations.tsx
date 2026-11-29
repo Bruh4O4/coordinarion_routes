@@ -2,6 +2,7 @@ import { PageHeader } from '../../layout/PageHeader/PageHeader';
 import { Select } from '../../components/Select/Select';
 import { Input } from '../../components/Input/Input';
 import { RequestCard } from '../../modules/RequestCard/RequestCard';
+import { List } from '../../components/List/List';
 import type { VacationsProps } from './Vacations.props';
 import { useVacations } from '../../helpers/useVacations';
 import styles from './Vacations.module.css';
@@ -52,7 +53,7 @@ export const Vacations = ({ type }: VacationsProps) => {
         />
       </div>
 
-      <div className={styles.list}>
+      <List>
         {isLoading ? (
           <p className={styles.emptyText}>Загрузка заявлений...</p>
         ) : filteredRequests.length === 0 ? (
@@ -67,7 +68,26 @@ export const Vacations = ({ type }: VacationsProps) => {
             />
           ))
         )}
-      </div>
+        {/* массовка */}
+        <RequestCard
+          key={"2"}
+          // request={req}
+          showEmployeeInfo
+          onClick={() => handleSelectRequest("1")}
+        />
+        <RequestCard
+          key={"3"}
+          // request={req}
+          showEmployeeInfo
+          onClick={() => handleSelectRequest("1")}
+        />
+        <RequestCard
+          key={"4"}
+          // request={req}
+          showEmployeeInfo
+          onClick={() => handleSelectRequest("1")}
+        /> 
+      </List>
     </div>
   );
 };
