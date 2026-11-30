@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import type { SelectProps } from './Select.props';
-import styles from '../Input/Input.module.css';
+import styles from './Select.module.css';
 
 export const Select = ({
   label,

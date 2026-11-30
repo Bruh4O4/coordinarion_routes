@@ -26,6 +26,11 @@
   outline: none;
 }
 
+.control.control:focus {
+  background-color: var(--aditional);
+  outline: none;
+}
+
 .error {
   font-size: var(--t-xs);
   color: var(--text-dark);

@@ -1,22 +1,22 @@
-/* Внешний контейнер графика */
 .chart {
   display: flex;
-  align-items: flex-end; /* Выравнивает все столбцы по нижней линии */
+  align-items: flex-end;
   justify-content: space-between;
   gap: 8px;
   height: 100%;
+  min-height: 160px;
 }
 
-/* Одна колонка месяца (цифра сверху + столбик + подпись снизу) */
 .column {
   flex: 1;
+  height: 100%;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   align-items: center;
-  min-width: 0; /* Позволяет колонкам равномерно сжиматься, чтобы все 12 влезли в ряд */
+  min-width: 28px;
 }
 
-/* Количество дней над столбиком */
 .value {
   font-size: calc(var(--t-xs) + 2px);
   font-weight: 600;
@@ -24,7 +24,6 @@
   margin-bottom: 4px;
 }
 
-/* Сам столбик диаграммы */
 .bar {
   width: 100%;
   max-width: 24px;
@@ -33,14 +32,25 @@
   transition: height 0.3s ease;
 }
 
-/* Если за месяц 0 дней отсутствий — делаем столбик бледно-серым, чтобы он не сливался с активными */
 .barEmpty {
   background-color: var(--border);
 }
 
-/* Подпись месяца под столбиком */
 .label {
   font-size: calc(var(--t-xs) + 2px);
   color: var(--text-main);
   margin-top: 6px;
+}
+
+@media (max-width: 600px) {
+  .chart {
+    gap: 6px;
+    min-height: 150px;
+    min-width: 460px;
+  }
+
+  .value,
+  .label {
+    font-size: calc(var(--t-xs) - 3px);
+  }
 }

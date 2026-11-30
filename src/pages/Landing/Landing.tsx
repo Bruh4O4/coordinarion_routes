@@ -25,7 +25,11 @@ export const Landing = () => {
         </div>
 
         <div className={styles.content}>
-          <h1 className={styles.title}>Сервис отпусков и командировок</h1>
+          <h1 className={styles.title}>
+            Сервис <br className={styles.desktopBreak} />
+            отпусков и <br className={styles.desktopBreak} />
+            командировок
+          </h1>
           <p className={styles.description}>
             Удобное оформление заявлений и быстрое согласование отсутствий сотрудников.
           </p>

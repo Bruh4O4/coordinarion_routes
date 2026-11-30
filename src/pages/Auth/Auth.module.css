@@ -1,19 +1,22 @@
 .page {
-  height: 100vh;
-  display: flex; 
+  min-height: 100dvh;
+  display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  padding: 0 30px;
+  padding: 20px 30px;
 }
 
 .card {
   background-color: var(--bg);
   color: var(--text-light);
   width: 748px;
+  max-width: 100%;
   height: 728px;
   padding: 62px 55px;
   border-radius: 30px;
+  display: flex;
+  flex-direction: column;
 }
 
 .title {
@@ -25,10 +28,10 @@
 }
 
 .form {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 40px;
-  height: calc(100% - 47px - 74px);
 }
 
 .loginInputLabel {
@@ -55,4 +58,49 @@
   margin-bottom: -22px;
   text-align: center;
   font-size: calc(var(--t-xs) + 4px);
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 24px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    padding: 36px 28px;
+    border-radius: var(--radius-lg);
+  }
+
+  .title {
+    font-size: var(--h-sm);
+    margin-bottom: 24px;
+  }
+
+  .form {
+    gap: 20px;
+  }
+
+  .loginInputLabel {
+    font-size: var(--t-xs);
+    margin-bottom: 8px;
+  }
+
+  .loginInput {
+    padding: 14px 16px;
+    font-size: var(--t-xs);
+  }
+
+  .loginBtn {
+    margin-top: 12px;
+    padding: 14px 36px;
+    font-size: var(--t-xs);
+  }
+
+  .error {
+    margin: 0;
+    text-align: center;
+    font-size: calc(var(--t-xs) - 2px);
+  }
 }

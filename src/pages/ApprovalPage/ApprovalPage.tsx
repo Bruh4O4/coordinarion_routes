@@ -1,5 +1,5 @@
+import cn from 'classnames';
 import { PageHeader } from '../../layout/PageHeader/PageHeader';
-import { Status } from '../../components/Status/Status';
 import { Button } from '../../components/Button/Button';
 import { InfoField } from '../../components/InfoField/InfoField';
 import { BarChart } from '../../modules/BarChart/BarChart';
@@ -17,7 +17,6 @@ export const ApprovalPage = () => {
     goBackToList,
     handleDecision,
   } = useApprovalPage();
-
 
   if (isLoading) {
     return <p className={styles.emptyText}>Загрузка данных заявления...</p>;
@@ -40,7 +39,6 @@ export const ApprovalPage = () => {
         title={`Заявление #${request.number} / ${request.employee.fullName}`}
         rightSlot={
           <div className={styles.headerRight}>
-            <Status status={request.status} />
             <Button variant="ghost" onClick={goBackToList} aria-label="Закрыть">
               ✕
             </Button>
@@ -51,7 +49,7 @@ export const ApprovalPage = () => {
 
       <section>
         <h3 className={styles.sectionTitle}>Данные заявления</h3>
-        <div className={styles.card}>
+        <div className={cn(styles.card, styles.infoCard)}>
           <InfoField label="Сотрудник" value={request.employee.fullName} />
           <InfoField label="Отдел" value={request.employee.department} />
           <InfoField label="Должность" value={request.employee.position} />
