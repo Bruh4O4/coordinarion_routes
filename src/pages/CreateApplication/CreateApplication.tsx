@@ -122,7 +122,7 @@ export function CreateApplication() {
                 <Button
                     type="button"
                     variant="withBorder"
-                    onClick={() => navigate('/my-requests')}
+                    onClick={() => navigate('/employee/application')}
                 >
                     Отмена
                 </Button>
