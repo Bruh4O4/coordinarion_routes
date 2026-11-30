@@ -10,6 +10,7 @@ import { ApprovalPage } from './pages/ApprovalPage/ApprovalPage'
 import { Vacations } from './pages/Vacations/Vacations'
 import { AuthProvider } from './context/AuthContext'
 import { History } from './pages/History/History'
+import { Notification } from './pages/Notification/Notification'
 
 const router = createBrowserRouter([
   {
@@ -31,10 +32,10 @@ const router = createBrowserRouter([
         path: '/employee/history',
         element: <History/>
       },
-      // {
-      //   path: '/employee/notification',
-      //   element: <Notification/>
-      // },
+      {
+        path: '/employee/notification',
+        element: <Notification/>
+      },
       {
         path: '/employer/business-trips',
         element: <Vacations type="trip"/>
