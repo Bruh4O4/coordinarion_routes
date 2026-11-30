@@ -9,3 +9,7 @@
     width: 130px;
     min-width: fit-content;
 }
+
+.moreSpace {
+    width: 400px;
+}
