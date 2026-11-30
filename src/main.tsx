@@ -48,10 +48,6 @@ const router = createBrowserRouter([
   //   path: '/create-application',
   //   element: <CreateApplication/>
   // },
-  // {
-  //   path: '/employee/application/:id',
-  //   element: <ApplicationInfo/>
-  // },
   {
     path: '/employer/application/:id',
     element: <ApprovalPage/>
