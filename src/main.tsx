@@ -12,6 +12,7 @@ import { AuthProvider } from './context/AuthContext'
 import { History } from './pages/History/History'
 import { Notification } from './pages/Notification/Notification'
 import { CreateApplication } from './pages/CreateApplication/CreateApplication'
+import { ApplicationInfo } from './pages/ApplicationInfo/ApplicationInfo'
 
 const router = createBrowserRouter([
   {
@@ -46,6 +47,10 @@ const router = createBrowserRouter([
         element: <Vacations type="vacation"/>
       }
     ]
+  },
+  {
+    path: '/employee/application/:id',
+    element: <ApplicationInfo/>
   },
   {
     path: '/create-application',
