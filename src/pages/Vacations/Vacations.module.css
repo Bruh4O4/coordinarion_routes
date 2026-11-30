@@ -16,10 +16,14 @@
 }
 
 .filterInput {
-  height: 40px;
   font-size: calc(var(--t-xs) + 4px);
   padding: 5px 10px;
   border-radius: 5px;
+  height: 60px;
+}
+
+.filterInput.filterInput:focus {
+  background-color: var(--bg-card);
 }
 
 .filterInput option {
@@ -53,6 +57,7 @@
 
   .filterInput {
     font-size: var(--t-xs);
+    height: 40px;
   }
 
   .list {

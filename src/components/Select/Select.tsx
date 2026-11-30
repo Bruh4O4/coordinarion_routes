@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import type { SelectProps } from './Select.props';
-import styles from '../Input/Input.module.css';
+import styles from './Select.module.css';
 
 export const Select = ({
   label,
@@ -25,5 +25,3 @@ export const Select = ({
     </div>
   );
 };
-// REVIEW: сделай селекту свои стили, сделай его пошире (60 где-нибудь),
-// стрелку не настолько с краю и побольше по возможности

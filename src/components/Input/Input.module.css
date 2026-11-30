@@ -25,7 +25,11 @@
   color: var(--text-main);
   outline: none;
 }
-/* REVIEW: сделай белый фон на activ */
+
+.control.control:focus {
+  background-color: var(--aditional);
+  outline: none;
+}
 
 .error {
   font-size: var(--t-xs);

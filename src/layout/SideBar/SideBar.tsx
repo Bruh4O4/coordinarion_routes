@@ -23,7 +23,6 @@ export const SideBar = ({ unreadCount = 0 }: SideBarProps) => {
           {navItems.map((item) => (
             <NavLink key={item.to} to={item.to} className={getLinkClass}>
               <span>{item.label}</span>
-              {/* REVIEW: что такое item badge и нахуя он нужен */}
               {item.badge !== undefined && item.badge > 0 && (
                 <span className={styles.badge}>{item.badge}</span>
               )}
