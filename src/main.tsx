@@ -9,6 +9,7 @@ import { Application } from './pages/Application/Application'
 import { ApprovalPage } from './pages/ApprovalPage/ApprovalPage'
 import { Vacations } from './pages/Vacations/Vacations'
 import { AuthProvider } from './context/AuthContext'
+import { History } from './pages/History/History'
 
 const router = createBrowserRouter([
   {
@@ -26,10 +27,10 @@ const router = createBrowserRouter([
         path: '/employee/application',
         element: <Application/>
       },
-      // {
-      //   path: '/employee/history',
-      //   element: <History/>
-      // },
+      {
+        path: '/employee/history',
+        element: <History/>
+      },
       // {
       //   path: '/employee/notification',
       //   element: <Notification/>
