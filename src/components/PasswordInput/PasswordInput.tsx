@@ -1,4 +1,4 @@
-import { useState} from 'react';
+import { useState } from 'react';
 import cn from 'classnames';
 import eyeOpenIcon from '../../assets/eye-open.svg';
 import eyeClosedIcon from '../../assets/eye-closed.svg';
@@ -6,12 +6,11 @@ import styles from './PasswordInput.module.css';
 import stylesInput from '../Input/Input.module.css';
 import type { InputProps } from '../Input/Input.props';
 
-
 export const PasswordInput = ({
   label = 'Пароль',
-  labelClassName,
-  error, 
-  classNameInput,
+  error,
+  inputSize = 'md',
+  variant = 'default',
   className,
   ...props
 }: InputProps) => {
@@ -19,11 +18,26 @@ export const PasswordInput = ({
 
   return (
     <div className={cn(stylesInput.field, className)}>
-      {label && <label className={cn(stylesInput.label, labelClassName)}>{label}</label>}
+      {label && (
+        <label
+          className={cn(
+            stylesInput.label,
+            stylesInput[`${inputSize}Label`],
+            variant === 'auth' && stylesInput.authLabel
+          )}
+        >
+          {label}
+        </label>
+      )}
       <div className={stylesInput.wrapper}>
         <input
           type={isVisible ? 'text' : 'password'}
-          className={cn(stylesInput.control, classNameInput, styles.withIcon)}
+          className={cn(
+            stylesInput.control,
+            stylesInput[`${inputSize}Control`],
+            variant === 'auth' && stylesInput.authControl,
+            styles.withIcon
+          )}
           {...props}
         />
         <button
@@ -43,3 +57,4 @@ export const PasswordInput = ({
     </div>
   );
 };
+

@@ -53,15 +53,8 @@
   max-width: 560px;
 }
 
-.content .loginBtn {
+.loginBtn {
   align-self: center;
-  padding: 20px clamp(64px, 8vw, 116px);
-  font-size: clamp(var(--t), 2.4vw, var(--t-md));
-  line-height: 1.2;
-}
-
-.desktopBreak {
-  display: inline;
 }
 
 @media (max-width: 900px) {
@@ -75,7 +68,6 @@
   .imageWrapper {
     width: 100%;
     height: auto;
-    min-height: 0;
   }
 
   .image {
@@ -100,10 +92,5 @@
 
   .description {
     font-size: clamp(var(--t-xs), 4.5vw, var(--t));
-  }
-
-  .content .loginBtn {
-    padding: 16px 56px;
-    font-size: var(--t);
   }
 }

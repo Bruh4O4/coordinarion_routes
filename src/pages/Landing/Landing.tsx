@@ -35,6 +35,7 @@ export const Landing = () => {
           </p>
 
           <Button
+            size="xl"
             className={styles.loginBtn}
             onClick={() => navigate('/auth')}
           >

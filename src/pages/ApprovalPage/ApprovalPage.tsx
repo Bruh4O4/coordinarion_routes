@@ -1,4 +1,3 @@
-import cn from 'classnames';
 import { PageHeader } from '../../layout/PageHeader/PageHeader';
 import { Button } from '../../components/Button/Button';
 import { InfoField } from '../../components/InfoField/InfoField';
@@ -37,6 +36,7 @@ export const ApprovalPage = () => {
     <div className={styles.container}>
       <PageHeader
         title={`Заявление #${request.number} / ${request.employee.fullName}`}
+        size="md"
         rightSlot={
           <div className={styles.headerRight}>
             <Button variant="ghost" onClick={goBackToList} aria-label="Закрыть">
@@ -44,30 +44,30 @@ export const ApprovalPage = () => {
             </Button>
           </div>
         }
-        className={styles.approvalPageHeader}
       />
 
       <section>
         <h3 className={styles.sectionTitle}>Данные заявления</h3>
-        <div className={cn(styles.card, styles.infoCard)}>
-          <InfoField label="Сотрудник" value={request.employee.fullName} />
-          <InfoField label="Отдел" value={request.employee.department} />
-          <InfoField label="Должность" value={request.employee.position} />
+        <div className={styles.card}>
+          <InfoField label="Сотрудник:" variant="moreSpace" value={request.employee.fullName} />
+          <InfoField label="Отдел:" variant="moreSpace" value={request.employee.department} />
+          <InfoField label="Должность:" variant="moreSpace" value={request.employee.position} />
           <InfoField
-            label="Тип заявления"
+            label="Тип заявления:"
+            variant="moreSpace"
             value={request.type === 'vacation' ? 'Отпуск' : 'Командировка'}
           />
-          <InfoField label="Дата начала" value={request.dateFrom} />
-          <InfoField label="Дата окончания" value={request.dateTo} />
+          <InfoField label="Дата начала:" variant="moreSpace" value={request.dateFrom} />
+          <InfoField label="Дата окончания:" variant="moreSpace" value={request.dateTo} />
 
           {request.type === 'trip' && (
             <>
-              <InfoField label="Суточные" value={`${request.dailyAllowance} ₽`} />
-              <InfoField label="Направление" value={request.destination} />
+              <InfoField label="Суточные:" variant="moreSpace" value={`${request.dailyAllowance} ₽`} />
+              <InfoField label="Направление:" variant="moreSpace" value={request.destination} />
             </>
           )}
 
-          <InfoField label="Причина" value={request.reason} />
+          <InfoField label="Причина:" variant="moreSpace" value={request.reason} />
         </div>
       </section>
 
@@ -93,40 +93,37 @@ export const ApprovalPage = () => {
 
       <section>
         <h3 className={styles.sectionTitle}>Комментарий</h3>
-        <div className={styles.card}>
-          <Textarea
+        <Textarea
             placeholder="Оставьте комментарий для сотрудника..."
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            className={styles.textarea}
-          />
-        </div>
+        />
       </section>
 
       <div className={styles.actions}>
         <div className={styles.goodActions}>
           <Button
             variant="primary"
+            size="md"
             disabled={isSubmitting}
             onClick={() => handleDecision('approved')}
-            className={styles.approvalBtn}
           >
             Согласовать
           </Button>
           <Button
             variant="secondary"
+            size="md"
             disabled={isSubmitting}
             onClick={() => handleDecision('revision')}
-            className={styles.approvalBtn}
           >
             Отправить на доработку
           </Button>
         </div>
         <Button
           variant="withBorder"
+          size="md"
           disabled={isSubmitting}
           onClick={() => handleDecision('rejected')}
-          className={styles.approvalBtn}
         >
           Отказать
         </Button>
