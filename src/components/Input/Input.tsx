@@ -4,18 +4,32 @@ import styles from './Input.module.css';
 
 export const Input = ({
   label,
-  labelClassName,
   error,
-  classNameInput,
+  inputSize = 'md',
+  variant = 'default',
   className,
   ...props
 }: InputProps) => {
   return (
     <div className={cn(styles.field, className)}>
-      {label && <label className={cn(styles.label, labelClassName)}>{label}</label>}
-      <div className={cn(styles.wrapper)}>
+      {label && (
+        <label
+          className={cn(
+            styles.label,
+            styles[`${inputSize}Label`],
+            variant === 'auth' && styles.authLabel
+          )}
+        >
+          {label}
+        </label>
+      )}
+      <div className={styles.wrapper}>
         <input
-          className={cn(styles.control, classNameInput)}
+          className={cn(
+            styles.control,
+            styles[`${inputSize}Control`],
+            variant === 'auth' && styles.authControl
+          )}
           {...props}
         />
       </div>

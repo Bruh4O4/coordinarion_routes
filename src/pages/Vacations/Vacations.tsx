@@ -23,31 +23,26 @@ export const Vacations = ({ type }: VacationsProps) => {
 
   return (
     <div>
-      <PageHeader title={type === 'vacation' ? 'Отпуска' : 'Командировки'} className={styles.lkTitle} />
+      <PageHeader title={type === 'vacation' ? 'Отпуска' : 'Командировки'} />
+
 
       <div className={styles.filters}>
         <Select
           label="Отдел"
-          labelClassName={styles.filter}
           placeholder="Все отделы"
-          classNameFont={styles.filterInput}
           value={department}
           onChange={(e) => setDepartment(e.target.value)}
           options={dictionaries.departments.map((d) => ({ value: d, label: d }))}
         />
         <Select
           label="Должность"
-          labelClassName={styles.filter}
           placeholder="Все должности"
-          classNameFont={styles.filterInput}
           value={position}
           onChange={(e) => setPosition(e.target.value)}
           options={dictionaries.positions.map((p) => ({ value: p, label: p }))}
         />
         <Input
           label="Поиск по сотруднику"
-          labelClassName={styles.filter}
-          classNameInput={styles.filterInput}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />

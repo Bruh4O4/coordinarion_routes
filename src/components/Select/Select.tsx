@@ -4,17 +4,15 @@ import styles from './Select.module.css';
 
 export const Select = ({
   label,
-  labelClassName,
   options,
   placeholder,
-  classNameFont,
   className,
   ...props
 }: SelectProps) => {
   return (
     <div className={cn(styles.field, className)}>
-      {label && <label className={cn(styles.label, labelClassName)}>{label}</label>}
-      <select className={cn(styles.control, classNameFont)} {...props}>
+      {label && <label className={styles.label}>{label}</label>}
+      <select className={styles.control} {...props}>
         {placeholder && <option value="">{placeholder}</option>}
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>

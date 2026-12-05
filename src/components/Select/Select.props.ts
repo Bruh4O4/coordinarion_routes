@@ -7,8 +7,6 @@ export interface SelectOption {
 
 export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   label?: string;
-  labelClassName?: string;
   options: SelectOption[];
   placeholder?: string;
-  classNameFont?: string;
 }
