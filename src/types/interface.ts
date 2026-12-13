@@ -22,7 +22,7 @@ export interface AuthResponse {
 
 export type RequestType = 'vacation' | 'trip';
 
-export type RequestStatus = 'pending' | 'revision' | 'approved' | 'rejected';
+export type RequestStatus = 'draft' | 'submitted' | 'in_approval' | 'returnd' | 'approved' | 'rejected';
 
 interface BaseRequest {
     id: string;
