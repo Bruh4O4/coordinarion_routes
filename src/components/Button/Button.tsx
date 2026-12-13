@@ -5,6 +5,7 @@ import styles from './Button.module.css';
 export const Button = ({
   children,
   variant = 'primary',
+  size = 'md',
   isLoading = false,
   disabled,
   className,
@@ -13,7 +14,7 @@ export const Button = ({
   return (
     <button
       disabled={disabled || isLoading}
-      className={cn(styles.btn, styles[variant], className)}
+      className={cn(styles.btn, styles[variant], variant !== 'ghost' && styles[size], className)}
       {...props}
     >
       {isLoading ? 'Загрузка...' : children}

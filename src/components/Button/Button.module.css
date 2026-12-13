@@ -1,8 +1,8 @@
 .btn {
   border-radius: var(--radius-sm);
   border: none;
-  font-size: var(--t-md);
   font-weight: 400;
+  line-height: 1.2;
   cursor: pointer;
   transition: background-color 0.2s, opacity 0.2s, color 0.2s;
 }
@@ -10,6 +10,26 @@
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.sm {
+  padding: 10px 20px;
+  font-size: var(--t-xs);
+}
+
+.md {
+  padding: 16px 32px;
+  font-size: var(--t);
+}
+
+.lg {
+  padding: 21px 47px;
+  font-size: var(--t-md);
+}
+
+.xl {
+  padding: 20px clamp(64px, 8vw, 116px);
+  font-size: clamp(var(--t), 2.4vw, var(--t-md));
 }
 
 .primary { 
@@ -44,11 +64,31 @@
 .ghost { 
   background-color: transparent; 
   color: var(--text-main); 
+  font-size: var(--t-md);
   padding: 6px 10px; 
 }
 
-@media (max-width: 600px) {
-  .btn {
+@media (max-width: 900px) {
+  .xl {
+    padding: 16px 56px;
+    font-size: var(--t);
+  }
+}
+
+@media (max-width: 768px) {
+  .lg {
+    padding: 14px 36px;
     font-size: var(--t-xs);
+  }
+}
+
+@media (max-width: 600px) {
+  .md {
+    padding: 14px 24px;
+    font-size: var(--t-xs);
+  }
+
+  .ghost {
+    font-size: var(--t);
   }
 }

@@ -9,6 +9,10 @@ import { Application } from './pages/Application/Application'
 import { ApprovalPage } from './pages/ApprovalPage/ApprovalPage'
 import { Vacations } from './pages/Vacations/Vacations'
 import { AuthProvider } from './context/AuthContext'
+import { History } from './pages/History/History'
+import { Notification } from './pages/Notification/Notification'
+import { CreateApplication } from './pages/CreateApplication/CreateApplication'
+import { ApplicationInfo } from './pages/ApplicationInfo/ApplicationInfo'
 
 const router = createBrowserRouter([
   {
@@ -26,14 +30,14 @@ const router = createBrowserRouter([
         path: '/employee/application',
         element: <Application/>
       },
-      // {
-      //   path: '/employee/history',
-      //   element: <History/>
-      // },
-      // {
-      //   path: '/employee/notification',
-      //   element: <Notification/>
-      // },
+      {
+        path: '/employee/history',
+        element: <History/>
+      },
+      {
+        path: '/employee/notification',
+        element: <Notification/>
+      },
       {
         path: '/employer/business-trips',
         element: <Vacations type="trip"/>
@@ -44,14 +48,14 @@ const router = createBrowserRouter([
       }
     ]
   },
-  // {
-  //   path: '/create-application',
-  //   element: <CreateApplication/>
-  // },
-  // {
-  //   path: '/employee/application/:id',
-  //   element: <ApplicationInfo/>
-  // },
+  {
+    path: '/employee/application/:id',
+    element: <ApplicationInfo/>
+  },
+  {
+    path: '/create-application',
+    element: <CreateApplication/>
+  },
   {
     path: '/employer/application/:id',
     element: <ApprovalPage/>

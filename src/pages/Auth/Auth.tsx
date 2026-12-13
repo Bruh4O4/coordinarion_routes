@@ -16,28 +16,28 @@ export const Auth = () => {
         <form onSubmit={handleSubmit} className={styles.form}>
           <Input
             label="Логин"
-            labelClassName={styles.loginInputLabel}
+            inputSize="lg"
+            variant="auth"
             type="email"
             placeholder="ivanov@company.ru"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            classNameInput={styles.loginInput}
             required
           />
 
           <PasswordInput
             label="Пароль"
-            labelClassName={styles.loginInputLabel}
+            inputSize="lg"
+            variant="auth"
             placeholder="Введите пароль"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            classNameInput={styles.loginInput}
             required
           />
-
+          
           {error && <p className={styles.error}>{error}</p>}
 
-          <Button type="submit" isLoading={isSubmitting} className={styles.loginBtn}>
+          <Button type="submit" size="lg" isLoading={isSubmitting} className={styles.loginBtn}>
             Подтвердить
           </Button>
         </form>

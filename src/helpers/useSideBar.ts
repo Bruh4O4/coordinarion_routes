@@ -23,9 +23,9 @@ export const useSideBar = (unreadCount = 0) => {
           { to: '/employer/business-trips', label: 'Командировки' },
         ]
       : [
-          { to: '/application', label: 'Заявления' },
-          { to: '/history', label: 'История' },
-          { to: '/notification', label: 'Уведомления', badge: unreadCount },
+          { to: '/employee/application', label: 'Заявления' },
+          { to: '/employee/history', label: 'История' },
+          { to: '/employee/notification', label: 'Уведомления', badge: unreadCount },
         ];
 
   return {

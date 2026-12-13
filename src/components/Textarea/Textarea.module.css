@@ -1,3 +1,19 @@
+.field {
+    display: grid;
+}
+
+label {
+    font-size: var(--t-md);
+}
+
 .textarea {
+    background-color: var(--bg-card);
+    font-size: var(--t);
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
     resize: none;
+}
+.textarea:focus {
+    background-color: white;
 }

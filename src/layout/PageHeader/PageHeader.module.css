@@ -11,8 +11,28 @@
   color: var(--text-main);
 }
 
+.lg {
+  font-size: var(--h-md);
+}
+
+.md {
+  font-size: clamp(var(--t), 2.5vw, var(--t-md));
+  font-weight: 400;
+  line-height: 1.25;
+}
+
 @media (max-width: 900px) {
   .header {
     margin-bottom: 16px;
+  }
+
+  .lg {
+    font-size: var(--h-sm);
+  }
+}
+
+@media (max-width: 600px) {
+  .md {
+    font-size: calc(var(--t-xs) + 4px);
   }
 }
