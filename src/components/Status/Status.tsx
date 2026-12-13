@@ -3,8 +3,10 @@ import type { RequestStatus } from '../../types/interface';
 import styles from './Status.module.css';
 
 const STATUS_LABELS: Record<RequestStatus, string> = {
-  pending: 'На рассмотрении',
-  revision: 'На доработке',
+  draft: 'Cоздан',
+  submitted: 'Отправлен',
+  in_approval: 'На рассмотрении',
+  returnd: 'На доработке',
   approved: 'Согласовано',
   rejected: 'Отказано',
 };

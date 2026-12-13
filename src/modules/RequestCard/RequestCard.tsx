@@ -12,25 +12,23 @@ interface RequestCardProps {
 export function RequestCard(
     { showEmployeeInfo = false, onClick }: RequestCardProps
 ) {
-  return (
-    <div className={styles.card} onClick={onClick}>
-        <div className={styles.allFields}>
-            {showEmployeeInfo && (
+    return (
+        <div className={styles.card} onClick={onClick}>
+            <div className={styles.allFields}>
                 <div className={styles.fields}>
-                    <InfoField label="Сотрудник" value={'fio'} />
-                    <InfoField label="Отдел" value={'departure'} />
+                    {showEmployeeInfo ? (
+                        <InfoField label="Сотрудник:" value={'fio'} />
+                    ) : (
+                        <InfoField
+                            label="Тип:"
+                        //   value={request.type === 'vacation' ? 'Отпуск' : 'Командировка'}
+                            value={'type'}
+                        />
+                    )}
+                    <InfoField label="Даты:" value={`request.dateFrom - request.dateTo`} />
                 </div>
-            )}
-            <div className={styles.fields}>
-                <InfoField
-                    label="Тип:"
-                //   value={request.type === 'vacation' ? 'Отпуск' : 'Командировка'}
-                    value={'type'}
-                />
-                <InfoField label="Даты:" value={`request.dateFrom - request.dateTo`} />
             </div>
+        <Status status={'in_approval'} />
         </div>
-      <Status status={'pending'} />
-    </div>
-  );
+    );
 }
