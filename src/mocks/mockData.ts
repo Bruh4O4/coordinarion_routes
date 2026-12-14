@@ -34,7 +34,7 @@ export const MOCK_REQUESTS: RequestWithAnalytics[] = [
     id: 'req-101',
     number: '12345',
     type: 'vacation',
-    status: 'pending',
+    status: 'submitted',
     dateFrom: '2026-12-10',
     dateTo: '2026-12-24',
     reason: 'Ежегодный оплачиваемый отпуск',
@@ -104,6 +104,44 @@ export const MOCK_REQUESTS: RequestWithAnalytics[] = [
       recommendationText: 'Поездка необходима для закрытия этапа проекта.',
     },
   },
+  {
+    id: 'req-103',
+    number: '12346',
+    type: 'trip',
+    status: 'returnd',
+    dateFrom: '2026-11-28',
+    dateTo: '2026-12-02',
+    destination: 'г. Санкт-Петербург, Офис партнёров',
+    dailyAllowance: 2500,
+    reason: 'Интеграция систем с заказчиком',
+    comment: 'Согласовано, билеты забронирует офис-менеджер.',
+    createdAt: '2026-11-15T14:20:00Z',
+    employee: {
+      id: 'emp-001',
+      fullName: 'Иванов Иван Иванович',
+      department: 'Отдел разработки',
+      position: 'Backend-разработчик',
+    },
+    analytics: {
+      absenceStats: [
+        { month: 'Сентябрь', days: 0 },
+        { month: 'Октябрь', days: 0 },
+        { month: 'Ноябрь', days: 0 },
+        { month: 'Декабрь', days: 2 },
+        { month: 'Январь', days: 0 },
+        { month: 'Февраль', days: 2 },
+        { month: 'Март', days: 2 },
+        { month: 'Апрель', days: 0 },
+        { month: 'Май', days: 4 },
+        { month: 'Июнь', days: 2 },
+        { month: 'Июль', days: 5 },
+        { month: 'Август', days: 4 }
+      ],
+      importancePercent: 80,
+      canBeReleased: true,
+      recommendationText: 'Поездка необходима',
+    },
+  }
 ];
 
 export const MOCK_NOTIFICATIONS: NotificationItem[] = [
@@ -116,7 +154,7 @@ export const MOCK_NOTIFICATIONS: NotificationItem[] = [
   },
   {
     id: 'notif-2',
-    status: 'pending',
+    status: 'in_approval',
     text: 'Заявление #12345 (Отпуск) отправлено на рассмотрение.',
     createdAt: '2026-11-20T10:01:00Z',
     isRead: true,

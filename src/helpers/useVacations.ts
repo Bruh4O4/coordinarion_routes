@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import type { RequestType, RequestWithAnalytics, DictionariesResponse } from '../types/interface';
 import { MOCK_DICTIONARIES } from '../mocks/mockData';
 import { getMockRequests } from '../api/mockApi';
-// import { requestsApi } from '../../../api/requestsApi';
 
 export const useVacations = (type: RequestType) => {
   const navigate = useNavigate();
@@ -22,8 +21,6 @@ export const useVacations = (type: RequestType) => {
   useEffect(() => {
     let isMounted = true;
 
-    // Promise.all([requestsApi.getAll(), requestsApi.getDictionaries()])
-    // .then(([reqsData, dictData]) => {
     Promise.all([getMockRequests()])
       .then(([reqsData]) => {
         if (!isMounted) return;
@@ -50,7 +47,7 @@ export const useVacations = (type: RequestType) => {
         }
         return true;
       })
-      .sort((a, b) => (a.status === 'pending' ? -1 : b.status === 'pending' ? 1 : 0));
+      .sort((a, b) => (a.status === "in_approval" ? -1 : b.status === "in_approval" ? 1 : 0));
   }, [requests, type, department, position, search]);
 
   const handleSelectRequest = (id: string) => {
