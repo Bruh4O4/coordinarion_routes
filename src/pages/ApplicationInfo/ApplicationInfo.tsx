@@ -39,7 +39,7 @@ export function ApplicationInfo() {
                     <InfoField
                         variant="moreSpace"
                         label="Тип заявления:"
-                        value={''}
+                        value={request.type == 'vacation' ? 'Отпуск' : 'Командировка'}
                     />
                     <InfoField variant="moreSpace" label="Даты:" value={`${request.dateFrom} - ${request.dateTo}`} />
 
