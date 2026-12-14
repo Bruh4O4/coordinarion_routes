@@ -4,6 +4,14 @@ import type { DecisionAction, RequestWithAnalytics } from '../types/interface';
 import { MOCK_REQUESTS } from '../mocks/mockData';
 // import { requestsApi } from '../api/requestsApi';
 
+export type ImportanceLevel = 'low' | 'medium' | 'high';
+
+const getImportanceLevel = (percent?: number): ImportanceLevel => {
+  if (percent === undefined || percent <= 33) return 'low';
+  if (percent >= 67) return 'high';
+  return 'medium';
+};
+
 export const useApprovalPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -65,12 +73,15 @@ export const useApprovalPage = () => {
     }
   };
 
+  const importanceLevel = getImportanceLevel(request?.analytics?.importancePercent);
+
   return {
     request,
     comment,
     setComment,
     isLoading,
     isSubmitting,
+    importanceLevel,
     goBackToList,
     handleDecision,
   };

@@ -59,7 +59,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     if (!matchedUser) {
       throw new Error(
-        'Пользователь с таким email не найден (попробуйте ivanov@company.ru или petrov@company.ru)'
+        'Пользователь с таким email не найден'
       );
     }
     if (credentials.password !== '12345') {
