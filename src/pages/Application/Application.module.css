@@ -1,0 +1,8 @@
+.conteiner {
+    display: flex;
+    justify-content: center;
+}
+
+h2 {
+    width: fit-content;
+}

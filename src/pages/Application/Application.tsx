@@ -1,4 +1,4 @@
-// import styles from './Application.module.css';
+import styles from './Application.module.css';
 import { List } from "../../components/List/List";
 import { RequestCard } from "../../modules/RequestCard/RequestCard";
 import { PageHeader } from '../../layout/PageHeader/PageHeader';
@@ -10,6 +10,19 @@ import { useRequests } from "../../context/RequestsContext/useRequests";
 export function Application() {
     const navigate = useNavigate();
     const { requests, isLoading } = useRequests();
+
+    const filterdReq = requests.filter((req) => req.status != 'approved' && req.status != 'rejected')
+
+    if(filterdReq.length == 0) {
+        return (
+            <>
+                <PageHeader title="История" />
+                <div className={styles.conteiner}>
+                    <h2>Заявлений пока нет</h2>
+                </div>
+            </>
+        )
+    }
 
     return (
         <>
@@ -25,7 +38,7 @@ export function Application() {
             <List>
                 { isLoading ? 
                     <p>Подождите...</p> :
-                    requests.map((card) => {
+                    filterdReq.map((card) => {
                         return (
                             <RequestCard
                                 key={card.id}
