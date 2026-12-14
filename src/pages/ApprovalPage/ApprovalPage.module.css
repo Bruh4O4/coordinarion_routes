@@ -58,6 +58,19 @@
   margin: 12px 0;
 }
 
+.low {
+  color: #16a34a;
+}
+
+.medium {
+  color: #eab308;
+}
+
+.high {
+  color: #dc2626;
+}
+
+
 .recommendation {
   font-size: calc(var(--t-xs) + 4px);
   line-height: 1.4;
