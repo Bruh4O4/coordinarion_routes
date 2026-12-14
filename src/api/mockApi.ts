@@ -4,34 +4,34 @@ import { MOCK_NOTIFICATIONS, MOCK_REQUESTS } from '../mocks/mockData';
 
 const STORAGE_KEY = 'mock_requests_data';
 
-export const getMockRequests = (): RequestWithAnalytics[] => {
+const delay = (ms = 200) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export const getMockRequests = async (): Promise<RequestWithAnalytics[]> => {
+  await delay();
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      return JSON.parse(saved);
-    }
+    if (saved) return JSON.parse(saved);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(MOCK_REQUESTS));
-
     return MOCK_REQUESTS;
-  }
-  catch (e: unknown) {
+  } catch (e: unknown) {
     console.error('Ошибка чтения моков из localStorage:', e);
     return MOCK_REQUESTS;
   }
 };
 
-export const addMockRequest = (newReq: RequestWithAnalytics) => {
-  const current = getMockRequests();
+
+export const addMockRequest = async (newReq: RequestWithAnalytics) => {
+  const current = await getMockRequests();
   const updated = [newReq, ...current];
   localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
 };
 
-export const updateMockRequestDecision = (
+export const updateMockRequestDecision = async (
   id: string,
   status: RequestWithAnalytics['status'],
   comment: string
 ) => {
-  const current = getMockRequests();
+  const current = await getMockRequests();
   const updated = current.map((req) =>
     req.id === id ? { ...req, status, comment: comment || null } : req
   );
@@ -82,7 +82,7 @@ export const addMockNotification = (
   // window.dispatchEvent(new Event('notifications:updated'));
 };
 
-export const updateMockRequestContent = (
+export const updateMockRequestContent = async (
   id: string,
   payload: {
     dateFrom: string;
@@ -92,7 +92,7 @@ export const updateMockRequestContent = (
     destination?: string;
   }
 ) => {
-  const current = getMockRequests();
+  const current = await getMockRequests();
   const updated = current.map((req) => {
     if (req.id !== id) return req;
     const baseUpdated = {
