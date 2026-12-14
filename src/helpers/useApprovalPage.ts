@@ -5,6 +5,7 @@ import { MOCK_REQUESTS } from '../mocks/mockData';
 // import { requestsApi } from '../api/requestsApi';
 
 export const useApprovalPage = () => {
+  
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
@@ -17,6 +18,8 @@ export const useApprovalPage = () => {
   const [comment, setComment] = useState(initialRequest?.comment || '');
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const importanceLevel = getImportanceLevel(request?.analytics?.importancePercent);
 
   void setRequest;
   void setIsLoading;
@@ -71,7 +74,16 @@ export const useApprovalPage = () => {
     setComment,
     isLoading,
     isSubmitting,
+    importanceLevel,
     goBackToList,
     handleDecision,
   };
+};
+
+export type ImportanceLevel = 'low' | 'medium' | 'high';
+
+const getImportanceLevel = (percent?: number): ImportanceLevel => {
+  if (percent === undefined || percent <= 33) return 'low';
+  if (percent >= 67) return 'high';
+  return 'medium';
 };
