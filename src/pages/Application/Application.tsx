@@ -5,13 +5,30 @@ import { PageHeader } from '../../layout/PageHeader/PageHeader';
 import { useNavigate } from "react-router-dom";
 import { Button } from "../../components/Button/Button";
 import add from "../../assets/add.svg";
-
-const onClick = () => {
-
-}
+import { useEffect, useState } from "react";
+import { getMockRequests } from "../../api/mockApi";
+import type { RequestWithAnalytics } from "../../types/interface";
 
 export function Application() {
     const navigate = useNavigate();
+    const [requests, setRequests] = useState<RequestWithAnalytics[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+    
+    useEffect(() => {
+        let isMounted = true;
+        Promise.all([getMockRequests()])
+            .then(([reqsData]) => {
+            if (!isMounted) return;
+            setRequests(reqsData);
+            })
+            .finally(() => {
+            if (isMounted) setIsLoading(false);
+            });
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
 
     return (
         <>
@@ -25,12 +42,20 @@ export function Application() {
                 }
             />
             <List>
-                <RequestCard onClick={onClick}></RequestCard>
-                <RequestCard onClick={onClick}></RequestCard>
-                <RequestCard onClick={onClick}></RequestCard>
-                <RequestCard onClick={onClick}></RequestCard>
-                <RequestCard onClick={onClick}></RequestCard>
-                <RequestCard onClick={onClick}></RequestCard>
+                { isLoading ? 
+                    <p>Подождите...</p> :
+                    requests.map((card) => {
+                        return (
+                            <RequestCard
+                                key={card.id}
+                                request={card}
+                                onClick={() => 
+                                    navigate(`/employee/application/${card.id}`)
+                                }
+                            />
+                        )
+                    })
+                }
             </List>
         </>
     )
