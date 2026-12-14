@@ -116,7 +116,7 @@ export const ApprovalPage = () => {
             variant="secondary"
             size="md"
             disabled={isSubmitting}
-            onClick={() => handleDecision('revision')}
+            onClick={() => handleDecision('returned')}
           >
             Отправить на доработку
           </Button>

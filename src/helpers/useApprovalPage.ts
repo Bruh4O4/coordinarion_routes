@@ -1,8 +1,7 @@
-import { useState /*, useEffect */ } from 'react';
+import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import type { DecisionAction, RequestWithAnalytics } from '../types/interface';
-import { MOCK_REQUESTS } from '../mocks/mockData';
-// import { requestsApi } from '../api/requestsApi';
+import type { DecisionAction } from '../types/interface';
+import { useRequests } from '../context/RequestsContext/useRequests'; // Уточни путь к useRequests, если он в другой папке
 
 export type ImportanceLevel = 'low' | 'medium' | 'high';
 
@@ -15,44 +14,16 @@ const getImportanceLevel = (percent?: number): ImportanceLevel => {
 export const useApprovalPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { getRequestById, updateDecision, isLoading } = useRequests();
 
-  // Вычисляем начальные данные сразу при инициализации useState (без лишнего useEffect)
-  const initialRequest = id
-    ? MOCK_REQUESTS.find((r) => r.id === id) || MOCK_REQUESTS[0] || null
-    : null;
+  const request = getRequestById(id) || null;
 
-  const [request, setRequest] = useState<RequestWithAnalytics | null>(initialRequest);
-  const [comment, setComment] = useState(initialRequest?.comment || '');
-  const [isLoading, setIsLoading] = useState(false);
+  // Храним отредактированный пользователем комментарий; если не трогали — берём из request
+  const [draftComment, setDraftComment] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  void setRequest;
-  void setIsLoading;
-
-  /* === ПОДКЛЮЧЕНИЕ API (раскомментировать при возврате requestsApi) ===
-  useEffect(() => {
-    if (!id) return;
-    let isMounted = true;
-    setIsLoading(true);
-
-    requestsApi
-      .getById(id)
-      .then((data) => {
-        if (!isMounted) return;
-        if (data) {
-          setRequest(data);
-          setComment(data.comment || '');
-        }
-      })
-      .finally(() => {
-        if (isMounted) setIsLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [id]);
-  ==================================================================== */
+  const comment = draftComment !== null ? draftComment : (request?.comment || '');
+  const setComment = (value: string) => setDraftComment(value);
 
   const goBackToList = () => {
     const targetPath = request?.type === 'trip' ? '/employer/business-trips' : '/employer/vacations';
@@ -63,8 +34,7 @@ export const useApprovalPage = () => {
     if (!request) return;
     setIsSubmitting(true);
     try {
-      void decision;
-      // await requestsApi.sendDecision(request.id, { decision, comment });
+      await updateDecision(request.id, decision, comment);
       goBackToList();
     } catch {
       alert('Ошибка при отправке решения');
@@ -86,3 +56,4 @@ export const useApprovalPage = () => {
     handleDecision,
   };
 };
+
