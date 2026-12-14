@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import type { User, LoginRequest /*, AuthResponse */ } from '../types/interface';
 import { MOCK_USERS } from '../mocks/mockData';
-import { AuthContext } from './authContextInstance';
+import { AuthContext, type AuthContextType } from './authContextInstance';
 // import { apiClient, USE_MOCKS } from '../api/client';
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -86,4 +86,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       {children}
     </AuthContext.Provider>
   );
+};
+
+export const useAuth = (): AuthContextType => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth должен использоваться внутри AuthProvider');
+  }
+  return context;
 };

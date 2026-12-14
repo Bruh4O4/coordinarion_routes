@@ -5,53 +5,82 @@ import { Input } from "../../components/Input/Input";
 import { Select } from "../../components/Select/Select";
 import { Textarea } from "../../components/Textarea/Textarea";
 import { PageHeader } from "../../layout/PageHeader/PageHeader";
-import type { RequestType } from "../../types/interface";
+import type { RequestType, RequestWithAnalytics } from "../../types/interface";
 import styles from './CreateApplication.module.css';
+import { useRequests } from "../../context/RequestsContext/useRequests";
+import { useAuth } from "../../context/AuthContext";
 
 export function CreateApplication() {
     const navigate = useNavigate();
+    const { addRequest } = useRequests();
+    const { user } = useAuth();
+
 
     const [type, setType] = useState<RequestType>('vacation');
     const [dateFrom, setDateFrom] = useState('');
     const [dateTo, setDateTo] = useState('');
-    const [dailyAllowance, setDailyAllowance] = useState('');
     const [destination, setDestination] = useState('');
     const [reason, setReason] = useState('');
-    // const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
-    // const handleSubmit = async (e: React.FormEvent) => {
-    //     e.preventDefault();
-    //     if (dateFrom > dateTo) {
-    //         alert('Дата окончания не может быть раньше даты начала');
-    //         return;
-    //     }
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
 
-    //     const payload: CreateRequestDto = {
-    //         type,
-    //         dateFrom,
-    //         dateTo,
-    //         reason,
-    //         ...(type === 'trip' && {
-    //         dailyAllowance: Number(dailyAllowance),
-    //         destination,
-    //         }),
-    //     };
+        if (!user) {
+            alert('Необходимо авторизоваться');
+            return;
+        }
 
-    //     setIsSubmitting(true);
-    //     try {
-    //         await requestsApi.create(payload, auth?.user);
-    //         navigate('/my-requests');
-    //     } catch {
-    //         alert('Ошибка при создании заявления');
-    //     } finally {
-    //         setIsSubmitting(false);
-    //     }
-    // };
+        if (dateFrom > dateTo) {
+            alert('Дата окончания не может быть раньше даты начала');
+            return;
+        }
+
+        const baseRequest = {
+            id: `req-${Date.now()}`,
+            number: String(Math.floor(10000 + Math.random() * 90000)),
+            status: 'in_approval' as const,
+            currentStep: 1 as const,
+            dateFrom,
+            dateTo,
+            comment: null,
+            createdAt: new Date().toISOString(),
+            employee: {
+                id: user.id,
+                fullName: user.fullName,
+                department: user.department || 'Не указан',
+                position: user.position || 'Не указана',
+            },
+        };
+
+        const newRequest: RequestWithAnalytics =
+            type === 'trip'
+                ? {
+                        ...baseRequest,
+                        type: 'trip',
+                        destination,
+                        reason
+                  }
+                : {
+                      ...baseRequest,
+                      type: 'vacation',
+                  };
+
+        setIsSubmitting(true);
+        try {
+            await addRequest(newRequest);
+            navigate('/employee/application');
+        } catch {
+            alert('Ошибка при создании заявления');
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
 
     return (
     <div className={styles.main}>
         <PageHeader title="Создание заявления" />
-        <form>
+        <form onSubmit={handleSubmit}>
             <Select
                 label="Тип заявления"
                 value={type}
@@ -80,23 +109,6 @@ export function CreateApplication() {
 
             {type === 'trip' && (
                 <>
-                    <div className={styles.together}>
-                        <Input
-                            type="number"
-                            label="Суточные (₽)"
-                            placeholder="от"
-                            value={dailyAllowance}
-                            onChange={(e) => setDailyAllowance(e.target.value)}
-                            required
-                        />
-                        <Input
-                            label="Суточные"
-                            placeholder="до"
-                            value={destination}
-                            onChange={(e) => setDestination(e.target.value)}
-                            required
-                        />
-                    </div>
                     <Input
                         label="Направление"
                         placeholder="Город, организация"
@@ -116,7 +128,7 @@ export function CreateApplication() {
 
 
             <div className={styles.btns}>
-                <Button variant="primary" type="submit" isLoading={false}>
+                <Button variant="primary" type="submit" isLoading={isSubmitting}>
                     Создать заявление
                 </Button>
                 <Button

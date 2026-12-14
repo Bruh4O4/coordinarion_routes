@@ -31,7 +31,6 @@ interface BaseRequest {
     status: RequestStatus;
     dateFrom: string;
     dateTo: string;
-    reason: string;
     comment: string | null;
     createdAt: string;
     employee: {
@@ -48,8 +47,8 @@ export interface VacationRequest extends BaseRequest {
 
 export interface TripRequest extends BaseRequest {
     type: 'trip';
-    dailyAllowance: number;
     destination: string;
+    reason: string;
 }
 
 export type AppRequest = VacationRequest | TripRequest;
