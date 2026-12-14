@@ -13,6 +13,7 @@ export const ApprovalPage = () => {
     setComment,
     isLoading,
     isSubmitting,
+    importanceLevel,
     goBackToList,
     handleDecision,
   } = useApprovalPage();
@@ -62,13 +63,12 @@ export const ApprovalPage = () => {
 
           {request.type === 'trip' && (
             <>
-              <InfoField label="Суточные:" variant="moreSpace" value={`${request.dailyAllowance} ₽`} />
               <InfoField label="Направление:" variant="moreSpace" value={request.destination} />
+              <InfoField label="Причина:" variant="moreSpace" value={request.reason} />
             </>
           )}
 
-          <InfoField label="Причина:" variant="moreSpace" value={request.reason} />
-        </div>
+         </div>
       </section>
 
       {request.analytics && (
@@ -84,7 +84,9 @@ export const ApprovalPage = () => {
             <h3 className={styles.sectionTitle}>Оценка влияния на работу</h3>
             <div className={styles.card}>
               <p className={styles.importanceText}>Этот сотрудник нужен на:</p>
-              <p className={styles.importancePercent}>{request.analytics.importancePercent}%</p>
+              <p className={`${styles.importancePercent} ${styles[importanceLevel]}`}>
+                {request.analytics.importancePercent}%
+              </p>
               <p className={styles.recommendation}>{request.analytics.recommendationText}</p>
             </div>
           </section>

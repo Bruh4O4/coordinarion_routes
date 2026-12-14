@@ -57,31 +57,12 @@ export const Vacations = ({ type }: VacationsProps) => {
           filteredRequests.map((req) => (
             <RequestCard
               key={req.id}
-              // request={req}
+              request={req}
               showEmployeeInfo
               onClick={() => handleSelectRequest(req.id)}
             />
           ))
         )}
-        {/* массовка */}
-        <RequestCard
-          key={"2"}
-          // request={req}
-          showEmployeeInfo
-          onClick={() => handleSelectRequest("1")}
-        />
-        <RequestCard
-          key={"3"}
-          // request={req}
-          showEmployeeInfo
-          onClick={() => handleSelectRequest("1")}
-        />
-        <RequestCard
-          key={"4"}
-          // request={req}
-          showEmployeeInfo
-          onClick={() => handleSelectRequest("1")}
-        /> 
       </List>
     </div>
   );
