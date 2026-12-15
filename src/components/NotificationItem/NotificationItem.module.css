@@ -1,0 +1,28 @@
+.notificationItem{
+    width: 100%;
+    font-size: var();
+    padding: 40px 50px;
+    border: 3px solid var(--border);
+    border-radius: var(--radius-sm);
+    display: flex;
+    justify-content: space-between;
+    gap: 100px;
+    cursor: pointer;
+}
+
+.conteiner {
+    display: grid;
+    gap: 10px;
+}
+
+.date {
+    font-size: var(--t-md);
+}
+
+.notificationItem:hover {
+    background-color: var(--bg-card);
+}
+
+.isRead {
+    background-color: var(--bg-card);
+}

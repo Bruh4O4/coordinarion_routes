@@ -115,7 +115,7 @@ export const ApprovalPage = () => {
           <Button
             variant="secondary"
             size="md"
-            disabled={isSubmitting}
+            disabled
             onClick={() => handleDecision('returned')}
           >
             Отправить на доработку
