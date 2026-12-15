@@ -12,6 +12,7 @@ const getImportanceLevel = (percent?: number): ImportanceLevel => {
 };
 
 export const useApprovalPage = () => {
+  
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { getRequestById, updateDecision, isLoading } = useRequests();

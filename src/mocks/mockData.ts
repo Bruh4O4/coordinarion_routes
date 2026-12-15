@@ -8,7 +8,7 @@ import type {
 export const MOCK_USERS: Record<'employee' | 'employer', User> = {
   employee: {
     id: 'emp-001',
-    email: 'ivanov@company.ru',
+    email: 'w@w',
     fullName: 'Иванов Иван Иванович',
     role: 'employee',
     department: 'Отдел разработки',
@@ -16,7 +16,7 @@ export const MOCK_USERS: Record<'employee' | 'employer', User> = {
   },
   employer: {
     id: 'boss-001',
-    email: 'petrov@company.ru',
+    email: 'e@e',
     fullName: 'Петров Пётр Сергеевич',
     role: 'employer',
     department: 'Руководство',
@@ -61,7 +61,7 @@ export const MOCK_REQUESTS: RequestWithAnalytics[] = [
         { month: 'Июль', days: 0 },
         { month: 'Август', days: 4 }
       ],
-      importancePercent: 72,
+      importancePercent: 30,
       canBeReleased: true,
       recommendationText: 'Сотрудника можно отпустить: критических релизов на эти даты не запланировано.',
     },
@@ -99,7 +99,7 @@ export const MOCK_REQUESTS: RequestWithAnalytics[] = [
         { month: 'Июль', days: 0 },
         { month: 'Август', days: 4 }
       ],
-      importancePercent: 85,
+      importancePercent: 80,
       canBeReleased: true,
       recommendationText: 'Поездка необходима для закрытия этапа проекта.',
     },
