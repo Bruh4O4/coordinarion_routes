@@ -14,6 +14,7 @@ import { Notification } from './pages/Notification/Notification'
 import { CreateApplication } from './pages/CreateApplication/CreateApplication'
 import { ApplicationInfo } from './pages/ApplicationInfo/ApplicationInfo'
 import { RequestsProvider } from './context/RequestsContext/RequestsContext'
+import { NotificationsProvider } from './context/NotifContext/NotificationsContext'
 
 const router = createBrowserRouter([
   {
@@ -67,7 +68,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AuthProvider>
       <RequestsProvider>
-        <RouterProvider router={router} />
+        <NotificationsProvider>
+          <RouterProvider router={router} />
+        </NotificationsProvider>
       </RequestsProvider>
     </AuthProvider>
   </StrictMode>,
