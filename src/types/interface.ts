@@ -22,7 +22,7 @@ export interface AuthResponse {
 
 export type RequestType = 'vacation' | 'trip';
 
-export type RequestStatus = 'draft' | 'submitted' | 'in_approval' | 'returnd' | 'approved' | 'rejected';
+export type RequestStatus = 'draft' | 'submitted' | 'in_approval' | 'returned' | 'approved' | 'rejected';
 
 interface BaseRequest {
     id: string;
@@ -78,7 +78,7 @@ export interface CreateRequestDto {
     destination?: string;
 }
 
-export type DecisionAction = 'approved' | 'revision' | 'rejected';
+export type DecisionAction = 'approved' | 'returned' | 'rejected';
 
 export interface DecisionDto {
     decision: DecisionAction;

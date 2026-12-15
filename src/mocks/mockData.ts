@@ -108,7 +108,7 @@ export const MOCK_REQUESTS: RequestWithAnalytics[] = [
     id: 'req-103',
     number: '12346',
     type: 'trip',
-    status: 'returnd',
+    status: 'returned',
     dateFrom: '2026-11-28',
     dateTo: '2026-12-02',
     destination: 'г. Санкт-Петербург, Офис партнёров',
