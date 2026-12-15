@@ -53,7 +53,7 @@ export function ApplicationInfo() {
             </section>
 
             <div className={styles.btns}>
-                <Button variant="primary" type="submit" isLoading={false}>
+                <Button variant="primary" type="submit" isLoading={false} disabled>
                     Редактировать заявление
                 </Button>
                 <Button

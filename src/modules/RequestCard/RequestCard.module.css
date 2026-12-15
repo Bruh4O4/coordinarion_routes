@@ -4,8 +4,7 @@
     border: 3px solid var(--border);
     border-radius: var(--radius-sm);
     display: flex;
-    justify-content: space-between;
-    gap: 100px;
+    gap: 50%;
     cursor: pointer;
 }
 .card:hover {
