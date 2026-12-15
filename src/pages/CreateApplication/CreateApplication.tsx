@@ -9,10 +9,12 @@ import type { RequestType, RequestWithAnalytics } from "../../types/interface";
 import styles from './CreateApplication.module.css';
 import { useRequests } from "../../context/RequestsContext/useRequests";
 import { useAuth } from "../../context/AuthContext";
+import { useNotifications } from "../../context/NotifContext/useNotifications";
 
 export function CreateApplication() {
     const navigate = useNavigate();
     const { addRequest } = useRequests();
+    const { addNotification } = useNotifications();
     const { user } = useAuth();
 
 
@@ -36,9 +38,12 @@ export function CreateApplication() {
             return;
         }
 
+        const requestNumber = String(Math.floor(10000 + Math.random() * 90000));
+        const typeLabel = type === 'trip' ? 'Командировка' : 'Отпуск';
+
         const baseRequest = {
             id: `req-${Date.now()}`,
-            number: String(Math.floor(10000 + Math.random() * 90000)),
+            number: requestNumber,
             status: 'in_approval' as const,
             currentStep: 1 as const,
             dateFrom,
@@ -69,6 +74,10 @@ export function CreateApplication() {
         setIsSubmitting(true);
         try {
             await addRequest(newRequest);
+            await addNotification(
+                'in_approval',
+                `Заявление #${requestNumber} (${typeLabel}) отправлено на рассмотрение.`
+            );
             navigate('/employee/application');
         } catch {
             alert('Ошибка при создании заявления');

@@ -37,7 +37,6 @@ export const MOCK_REQUESTS: RequestWithAnalytics[] = [
     status: 'submitted',
     dateFrom: '2026-12-10',
     dateTo: '2026-12-24',
-    reason: 'Ежегодный оплачиваемый отпуск',
     comment: null,
     createdAt: '2026-11-20T10:00:00Z',
     employee: {
@@ -74,7 +73,6 @@ export const MOCK_REQUESTS: RequestWithAnalytics[] = [
     dateFrom: '2026-11-28',
     dateTo: '2026-12-02',
     destination: 'г. Санкт-Петербург, Офис партнёров',
-    dailyAllowance: 2500,
     reason: 'Интеграция систем с заказчиком',
     comment: 'Согласовано, билеты забронирует офис-менеджер.',
     createdAt: '2026-11-15T14:20:00Z',
@@ -112,7 +110,6 @@ export const MOCK_REQUESTS: RequestWithAnalytics[] = [
     dateFrom: '2026-11-28',
     dateTo: '2026-12-02',
     destination: 'г. Санкт-Петербург, Офис партнёров',
-    dailyAllowance: 2500,
     reason: 'Интеграция систем с заказчиком',
     comment: 'Согласовано, билеты забронирует офис-менеджер.',
     createdAt: '2026-11-15T14:20:00Z',

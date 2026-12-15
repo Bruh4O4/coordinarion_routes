@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import type { DecisionAction } from '../types/interface';
 import { useRequests } from '../context/RequestsContext/useRequests'; // Уточни путь к useRequests, если он в другой папке
+import { useNotifications } from '../context/NotifContext/useNotifications';
 
 export type ImportanceLevel = 'low' | 'medium' | 'high';
 
@@ -12,10 +13,10 @@ const getImportanceLevel = (percent?: number): ImportanceLevel => {
 };
 
 export const useApprovalPage = () => {
-  
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { getRequestById, updateDecision, isLoading } = useRequests();
+  const { addNotification } = useNotifications();
 
   const request = getRequestById(id) || null;
 
@@ -36,6 +37,24 @@ export const useApprovalPage = () => {
     setIsSubmitting(true);
     try {
       await updateDecision(request.id, decision, comment);
+
+      const typeLabel = request.type === 'trip' ? 'Командировка' : 'Отпуск';
+
+      if (decision === 'approved') {
+        const text =
+          // request.currentStep === 1
+          //   ? `Заявление #${request.number} (${typeLabel}) согласовано руководителем и передано в HR.`
+          //   : `Ваше заявление #${request.number} (${typeLabel}) было полностью согласовано.`;
+          `Ваше заявление #${request.number} (${typeLabel}) было полностью согласовано.`;
+
+        await addNotification('approved', text);
+      } else if (decision === 'rejected') {
+        await addNotification(
+          'rejected',
+          `Ваше заявление #${request.number} (${typeLabel}) было отклонено.`
+        );
+      }
+
       goBackToList();
     } catch {
       alert('Ошибка при отправке решения');
