@@ -1,6 +1,8 @@
+import type { RequestStatus } from "./interface";
+
 export interface NotificationItem {
     id: string;
-    status: 'approved' | 'rejected' | 'pending';
+    status: RequestStatus;
     text: string;
     createdAt: string;
     isRead: boolean;

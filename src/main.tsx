@@ -13,6 +13,7 @@ import { History } from './pages/History/History'
 import { Notification } from './pages/Notification/Notification'
 import { CreateApplication } from './pages/CreateApplication/CreateApplication'
 import { ApplicationInfo } from './pages/ApplicationInfo/ApplicationInfo'
+import { RequestsProvider } from './context/RequestsContext/RequestsContext'
 
 const router = createBrowserRouter([
   {
@@ -65,7 +66,9 @@ const router = createBrowserRouter([
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AuthProvider>
-      <RouterProvider router={router} />
+      <RequestsProvider>
+        <RouterProvider router={router} />
+      </RequestsProvider>
     </AuthProvider>
   </StrictMode>,
 )

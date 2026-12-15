@@ -22,7 +22,7 @@ export interface AuthResponse {
 
 export type RequestType = 'vacation' | 'trip';
 
-export type RequestStatus = 'draft' | 'submitted' | 'in_approval' | 'returnd' | 'approved' | 'rejected';
+export type RequestStatus = 'draft' | 'submitted' | 'in_approval' | 'returned' | 'approved' | 'rejected';
 
 interface BaseRequest {
     id: string;
@@ -31,7 +31,6 @@ interface BaseRequest {
     status: RequestStatus;
     dateFrom: string;
     dateTo: string;
-    reason: string;
     comment: string | null;
     createdAt: string;
     employee: {
@@ -48,8 +47,8 @@ export interface VacationRequest extends BaseRequest {
 
 export interface TripRequest extends BaseRequest {
     type: 'trip';
-    dailyAllowance: number;
     destination: string;
+    reason: string;
 }
 
 export type AppRequest = VacationRequest | TripRequest;
@@ -79,7 +78,7 @@ export interface CreateRequestDto {
     destination?: string;
 }
 
-export type DecisionAction = 'approved' | 'revision' | 'rejected';
+export type DecisionAction = 'approved' | 'returned' | 'rejected';
 
 export interface DecisionDto {
     decision: DecisionAction;

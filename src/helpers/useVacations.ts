@@ -1,48 +1,22 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import type { RequestType, RequestWithAnalytics, DictionariesResponse } from '../types/interface';
+import type { RequestType } from '../types/interface';
 import { MOCK_DICTIONARIES } from '../mocks/mockData';
-import { getMockRequests } from '../api/mockApi';
-// import { requestsApi } from '../../../api/requestsApi';
+import { useRequests } from '../context/RequestsContext/useRequests'; // Уточни путь к useRequests, если он в другой папке
 
 export const useVacations = (type: RequestType) => {
   const navigate = useNavigate();
-
-  const [requests, setRequests] = useState<RequestWithAnalytics[]>([]);
-  const [dictionaries, setDictionaries] = useState<DictionariesResponse>({
-    departments: [],
-    positions: [],
-  });
-  const [isLoading, setIsLoading] = useState(true);
+  const { requests, isLoading } = useRequests();
 
   const [department, setDepartment] = useState('');
   const [position, setPosition] = useState('');
   const [search, setSearch] = useState('');
 
-  useEffect(() => {
-    let isMounted = true;
-
-    // Promise.all([requestsApi.getAll(), requestsApi.getDictionaries()])
-    // .then(([reqsData, dictData]) => {
-    Promise.all([getMockRequests()])
-      .then(([reqsData]) => {
-        if (!isMounted) return;
-        setRequests(reqsData);
-        setDictionaries(MOCK_DICTIONARIES);
-      })
-      .finally(() => {
-        if (isMounted) setIsLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
   const filteredRequests = useMemo(() => {
     return requests
       .filter((req) => {
         if (req.type !== type) return false;
+        if (req.status === 'approved') return false;
         if (department && req.employee.department !== department) return false;
         if (position && req.employee.position !== position) return false;
         if (search && !req.employee.fullName.toLowerCase().includes(search.toLowerCase())) {
@@ -50,7 +24,7 @@ export const useVacations = (type: RequestType) => {
         }
         return true;
       })
-      .sort((a, b) => (a.status === 'pending' ? -1 : b.status === 'pending' ? 1 : 0));
+      .sort((a, b) => (a.status === 'in_approval' ? -1 : b.status === 'in_approval' ? 1 : 0));
   }, [requests, type, department, position, search]);
 
   const handleSelectRequest = (id: string) => {
@@ -59,7 +33,7 @@ export const useVacations = (type: RequestType) => {
 
   return {
     filteredRequests,
-    dictionaries,
+    dictionaries: MOCK_DICTIONARIES,
     isLoading,
     department,
     setDepartment,

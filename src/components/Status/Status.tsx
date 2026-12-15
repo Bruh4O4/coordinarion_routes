@@ -6,7 +6,7 @@ const STATUS_LABELS: Record<RequestStatus, string> = {
   draft: 'Cоздан',
   submitted: 'Отправлен',
   in_approval: 'На рассмотрении',
-  returnd: 'На доработке',
+  returned: 'На доработке',
   approved: 'Согласовано',
   rejected: 'Отказано',
 };
